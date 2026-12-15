@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8183
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.packcoordisco8183.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8183")
+  (:iri-base "https://itonami.cloud/ns/pack-coord-isco-8183#")
+
+  (class :pack-coord-isco-8183/OperatorCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:pack-coord-isco-8183/DomainGovernedArtifact])
+    (:primary-key :pack-coord-isco-8183/entityId)
+    (:required [:pack-coord-isco-8183/entityId :pack-coord-isco-8183/crewName :pack-coord-isco-8183/iscoCode :pack-coord-isco-8183/headcount :pack-coord-isco-8183/activeFlag :pack-coord-isco-8183/lastUpdated])
+    (:invariant "Every state transition must pass through the governor gate before reaching :commit; :ok? must be true to finalize.")
+    (:meaning "State-graph actor orchestrating the intake -> advise -> govern -> decide -> commit pipeline for plant scheduling coordination."))
+
+  (class :pack-coord-isco-8183/PlantSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:pack-coord-isco-8183/DomainGovernedArtifact])
+    (:primary-key :pack-coord-isco-8183/entityId)
+    (:required [:pack-coord-isco-8183/entityId :pack-coord-isco-8183/lineId :pack-coord-isco-8183/shiftStart :pack-coord-isco-8183/shiftEnd :pack-coord-isco-8183/throughputRate :pack-coord-isco-8183/status])
+    (:invariant "Advisor output must include a resilience score and throughput feasibility assessment before :govern stage.")
+    (:meaning "Advisory node in the state graph that evaluates scheduling and logistics coordination proposals before governor review."))
+
+  (class :pack-coord-isco-8183/LogisticsCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:pack-coord-isco-8183/DomainGovernedArtifact])
+    (:primary-key :pack-coord-isco-8183/entityId)
+    (:required [:pack-coord-isco-8183/entityId :pack-coord-isco-8183/supplyChainRef :pack-coord-isco-8183/materialType :pack-coord-isco-8183/quantityOrdered :pack-coord-isco-8183/deliveryEta :pack-coord-isco-8183/resilienceScore])
+    (:invariant "Governor must not be bypassed; escalation level must be monotonically non-decreasing across retries.")
+    (:meaning "Independent governor node that gates decisions, enforcing approval requirements and escalation policies."))
+
+  (class :pack-coord-isco-8183/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:pack-coord-isco-8183/DomainGovernedArtifact])
+    (:primary-key :pack-coord-isco-8183/entityId)
+    (:required [:pack-coord-isco-8183/entityId :pack-coord-isco-8183/gateStage :pack-coord-isco-8183/approvalRequired :pack-coord-isco-8183/escalationLevel :pack-coord-isco-8183/lastEvaluated])
+    (:invariant "Evidence records must be timestamped and linked to a specific probeId before being consumed by the advisor.")
+    (:meaning "Evidence collection node that gathers physical measurements from probe scripts for process-physics validation."))
+
+  (class :pack-coord-isco-8183/SafetyAuditLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:pack-coord-isco-8183/DomainGovernedArtifact])
+    (:primary-key :pack-coord-isco-8183/entityId)
+    (:required [:pack-coord-isco-8183/entityId :pack-coord-isco-8183/eventCategory :pack-coord-isco-8183/severity :pack-coord-isco-8183/incidentCount :pack-coord-isco-8183/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit ledger entry recording worker-safety and industrial-continuity events."))
+
+  (class :pack-coord-isco-8183/PhysaiMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:pack-coord-isco-8183/DomainGovernedArtifact])
+    (:primary-key :pack-coord-isco-8183/entityId)
+    (:required [:pack-coord-isco-8183/entityId :pack-coord-isco-8183/probeId :pack-coord-isco-8183/measuredValue :pack-coord-isco-8183/unitOfMeasure :pack-coord-isco-8183/validatedFlag])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A measurement record produced by the physical-AI bot (physai_measure.py) for process-physics validation."))
+
+  (relation :pack-coord-isco-8183/crewAssignedToSchedule
+    (:from :pack-coord-isco-8183/OperatorCrew)
+    (:to :pack-coord-isco-8183/PlantSchedule)
+    (:foreign-key :pack-coord-isco-8183/entityId))
+
+  (relation :pack-coord-isco-8183/scheduleRequiresCoordination
+    (:from :pack-coord-isco-8183/PlantSchedule)
+    (:to :pack-coord-isco-8183/LogisticsCoordination)
+    (:foreign-key :pack-coord-isco-8183/entityId))
+
+  (relation :pack-coord-isco-8183/governorGatesSchedule
+    (:from :pack-coord-isco-8183/GovernorGate)
+    (:to :pack-coord-isco-8183/PlantSchedule)
+    (:foreign-key :pack-coord-isco-8183/entityId))
+
+  (relation :pack-coord-isco-8183/auditLedgerTracksCrew
+    (:from :pack-coord-isco-8183/SafetyAuditLedger)
+    (:to :pack-coord-isco-8183/OperatorCrew)
+    (:foreign-key :pack-coord-isco-8183/entityId))
+
+  (relation :pack-coord-isco-8183/physaiMeasurementValidatesSchedule
+    (:from :pack-coord-isco-8183/PhysaiMeasurement)
+    (:to :pack-coord-isco-8183/PlantSchedule)
+    (:foreign-key :pack-coord-isco-8183/entityId))
+
+  (action :pack-coord-isco-8183/register-operator-crew
+    (:target :pack-coord-isco-8183/OperatorCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an operator crew record with ISCO-08 8183 occupation reference."))
+
+  (action :pack-coord-isco-8183/publish-plant-schedule
+    (:target :pack-coord-isco-8183/PlantSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a new plant scheduling record for a packing/bottling/labelling production line."))
+
+  (action :pack-coord-isco-8183/escalate-governor-gate
+    (:target :pack-coord-isco-8183/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger escalation when a governor gate approval is denied or times out."))
+
+  (action :pack-coord-isco-8183/record-safety-audit
+    (:target :pack-coord-isco-8183/SafetyAuditLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable safety audit entry to the ledger for worker-safety or industrial-continuity tracking."))
+
+  (action :pack-coord-isco-8183/validate-physai-measurement
+    (:target :pack-coord-isco-8183/PhysaiMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run physics_spec validation on a physical-AI measurement record against the process-physics solver."))
+
+)
