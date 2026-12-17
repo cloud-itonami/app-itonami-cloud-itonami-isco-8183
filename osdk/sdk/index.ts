@@ -1,22 +1,16 @@
-export {
-  escalateGovernorGate,
-  publishPlantSchedule,
-  recordSafetyAudit,
-  registerOperatorCrew,
-  validatePhysaiMeasurement,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  GovernorGate,
-  LogisticsCoordination,
-  OperatorCrew,
-  PhysaiMeasurement,
-  PlantSchedule,
-  SafetyAuditLedger,
+  RepositoryAnchor,
+  Isco8183ConceptNode,
+  Isco8183CrosswalkEdge,
+  Isco8183Receipt,
+  Isco8183SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

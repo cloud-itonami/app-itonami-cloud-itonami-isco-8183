@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlantSchedule } from './PlantSchedule.js';
+import type { Isco8183SchemeEntry } from './Isco8183SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LogisticsCoordination {
+export namespace Isco8183Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deliveryEta'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'materialType'
-    | 'quantityOrdered'
-    | 'resilienceScore'
-    | 'supplyChainRef'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coordinatingSchedule: $SingleLinkAccessor<PlantSchedule>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8183SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace LogisticsCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'DeliveryEta'
-     */
-    readonly deliveryEta: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace LogisticsCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityOrdered'
+     *   display name: 'ReceiptId'
      */
-    readonly quantityOrdered: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ResilienceScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resilienceScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyChainRef'
+     *   display name: 'RootCid'
      */
-    readonly supplyChainRef: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace LogisticsCoordination {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LogisticsCoordination, LogisticsCoordination.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8183Receipt, Isco8183Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LogisticsCoordination.Props = keyof LogisticsCoordination.Props,
-  > = $Osdk.Instance<LogisticsCoordination, OPTIONS, K>;
+    K extends keyof Isco8183Receipt.Props = keyof Isco8183Receipt.Props,
+  > = $Osdk.Instance<Isco8183Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LogisticsCoordination.Props = keyof LogisticsCoordination.Props,
+    K extends keyof Isco8183Receipt.Props = keyof Isco8183Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LogisticsCoordination extends $ObjectTypeDefinition {
+export interface Isco8183Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LogisticsCoordination';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8183Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LogisticsCoordination.ObjectSet;
-    props: LogisticsCoordination.Props;
-    linksType: LogisticsCoordination.Links;
-    strictProps: LogisticsCoordination.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LogisticsCoordination';
-    description: 'A record tracking supply-chain coordination events for packaging materials and finished goods.';
-    displayName: 'Logistics Coordination Record';
+    objectSet: Isco8183Receipt.ObjectSet;
+    props: Isco8183Receipt.Props;
+    linksType: Isco8183Receipt.Links;
+    strictProps: Isco8183Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8183Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8183.';
+    displayName: 'ISCO-8183 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface LogisticsCoordination extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coordinatingSchedule: $ObjectMetadata.Link<PlantSchedule, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8183SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface LogisticsCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliveryEta'
-       */
-      deliveryEta: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface LogisticsCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'OntologyVerificationState'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityOrdered'
+       *   display name: 'ReceiptId'
        */
-      quantityOrdered: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResilienceScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      resilienceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyChainRef'
+       *   display name: 'RootCid'
        */
-      supplyChainRef: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface LogisticsCoordination extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LogisticsCoordination';
+    rid: 'ri.Isco8183Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LogisticsCoordination = {
+export const Isco8183Receipt = {
   type: 'object',
-  apiName: 'LogisticsCoordination',
+  apiName: 'Isco8183Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LogisticsCoordination',
+    rid: 'ri.Isco8183Receipt',
   },
-} satisfies LogisticsCoordination & { internalDoNotUseMetadata: { rid: string } } as LogisticsCoordination;
+} satisfies Isco8183Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8183Receipt;

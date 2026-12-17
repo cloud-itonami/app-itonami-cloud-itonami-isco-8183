@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorCrew } from './OperatorCrew.js';
-import type { LogisticsCoordination } from './LogisticsCoordination.js';
-import type { GovernorGate } from './GovernorGate.js';
-import type { PhysaiMeasurement } from './PhysaiMeasurement.js';
+import type { Isco8183ConceptNode } from './Isco8183ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PlantSchedule {
+export namespace Isco8183CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lineId'
-    | 'shiftEnd'
-    | 'shiftStart'
-    | 'status'
-    | 'throughputRate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedCrews: $SingleLinkAccessor<OperatorCrew>;
-    readonly coordinationRecords: LogisticsCoordination.ObjectSet;
-    readonly governingGate: $SingleLinkAccessor<GovernorGate>;
-    readonly measurements: $SingleLinkAccessor<PhysaiMeasurement>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8183ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace PlantSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +82,33 @@ export namespace PlantSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'MappingRelation'
      */
-    readonly lineId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetConceptCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThroughputRate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly throughputRate: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace PlantSchedule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PlantSchedule, PlantSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8183CrosswalkEdge, Isco8183CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantSchedule.Props = keyof PlantSchedule.Props,
-  > = $Osdk.Instance<PlantSchedule, OPTIONS, K>;
+    K extends keyof Isco8183CrosswalkEdge.Props = keyof Isco8183CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8183CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantSchedule.Props = keyof PlantSchedule.Props,
+    K extends keyof Isco8183CrosswalkEdge.Props = keyof Isco8183CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PlantSchedule extends $ObjectTypeDefinition {
+export interface Isco8183CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PlantSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8183CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PlantSchedule.ObjectSet;
-    props: PlantSchedule.Props;
-    linksType: PlantSchedule.Links;
-    strictProps: PlantSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PlantSchedule';
-    description: 'A scheduling record for a packing/bottling/labelling production line within a plant.';
-    displayName: 'Plant Schedule';
+    objectSet: Isco8183CrosswalkEdge.ObjectSet;
+    props: Isco8183CrosswalkEdge.Props;
+    linksType: Isco8183CrosswalkEdge.Links;
+    strictProps: Isco8183CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8183CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8183 concepts to external registries.';
+    displayName: 'ISCO-8183 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,21 +160,30 @@ export interface PlantSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCrews: $ObjectMetadata.Link<OperatorCrew, false>;
-      coordinationRecords: $ObjectMetadata.Link<LogisticsCoordination, true>;
-      governingGate: $ObjectMetadata.Link<GovernorGate, false>;
-      measurements: $ObjectMetadata.Link<PhysaiMeasurement, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8183ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface PlantSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +217,33 @@ export interface PlantSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'MappingRelation'
        */
-      lineId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetConceptCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThroughputRate'
+       *   display name: 'TargetSchemeCode'
        */
-      throughputRate: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface PlantSchedule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PlantSchedule';
+    rid: 'ri.Isco8183CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PlantSchedule = {
+export const Isco8183CrosswalkEdge = {
   type: 'object',
-  apiName: 'PlantSchedule',
+  apiName: 'Isco8183CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PlantSchedule',
+    rid: 'ri.Isco8183CrosswalkEdge',
   },
-} satisfies PlantSchedule & { internalDoNotUseMetadata: { rid: string } } as PlantSchedule;
+} satisfies Isco8183CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8183CrosswalkEdge;
